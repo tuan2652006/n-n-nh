@@ -1,0 +1,17 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: .\build-exe.bat
+        shell: cmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NenAnh-windows
+          path: dist/
